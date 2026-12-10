@@ -6,6 +6,7 @@
 const PAGE_SIZE = 30;
 
 let currentSort = "date"; // "date" | "alpha"
+let currentView = "gallery"; // "gallery" | "list"
 let searchQuery = "";
 let currentPage = 1;
 let RESTAURANTS = [];
@@ -127,6 +128,21 @@ function setPage(page) {
   document.getElementById("grid").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function setView(view, save = true) {
+  currentView = view === "list" ? "list" : "gallery";
+  document.getElementById("grid").classList.toggle("list-view", currentView === "list");
+  document.querySelectorAll(".view-btn").forEach((btn) => {
+    const active = btn.dataset.view === currentView;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  if (save) {
+    try {
+      localStorage.setItem("nyte-view", currentView);
+    } catch (e) {}
+  }
+}
+
 function setSort(sort) {
   currentSort = sort;
   currentPage = 1;
@@ -140,6 +156,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll(".sort-btn").forEach((btn) => {
     btn.addEventListener("click", () => setSort(btn.dataset.sort));
   });
+
+  document.querySelectorAll(".view-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setView(btn.dataset.view));
+  });
+  let savedView = "gallery";
+  try {
+    savedView = localStorage.getItem("nyte-view") || "gallery";
+  } catch (e) {}
+  setView(savedView, false);
 
   document.getElementById("search-input").addEventListener("input", (e) => {
     searchQuery = e.target.value;

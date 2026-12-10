@@ -341,6 +341,43 @@ main {
   font-size: 13px;
 }
 
+.view-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-left: auto;
+}
+
+.view-btn {
+  background: var(--bg-card);
+  color: var(--text-dim);
+  border: none;
+  border-right: 1px solid var(--border);
+  padding: 8px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.view-btn:last-child {
+  border-right: none;
+}
+
+.view-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.view-btn:hover {
+  color: var(--text);
+}
+
+.view-btn.active {
+  background: var(--accent);
+  color: #141414;
+}
+
 /* ---------- pagination ---------- */
 
 .pagination {
@@ -463,10 +500,93 @@ main {
   padding-top: 8px;
 }
 
+/* ---------- list view (same markup, restyled) ---------- */
+
+.grid.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-view .card {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.list-view .card:hover {
+  transform: translateX(4px);
+}
+
+.list-view .poster {
+  aspect-ratio: 16 / 9;
+  width: 128px;
+  flex-shrink: 0;
+  font-size: 22px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.list-view .card-body {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding: 0;
+}
+
+.list-view .card-name {
+  flex: 2 1 220px;
+  font-size: 16px;
+}
+
+.list-view .card-meta {
+  flex: 1 1 120px;
+  font-size: 13px;
+}
+
+.list-view .card-date {
+  flex: 1 1 130px;
+  margin-top: 0;
+  padding-top: 0;
+  font-size: 12.5px;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .list-view .poster {
+    width: 96px;
+  }
+
+  .list-view .card-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .list-view .card-name,
+  .list-view .card-meta,
+  .list-view .card-date {
+    flex: none;
+    text-align: left;
+  }
+
+  .list-view .card-date {
+    padding-top: 4px;
+  }
+}
+
 @media (max-width: 480px) {
   main {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  .grid.list-view {
+    display: flex;
+    gap: 8px;
   }
 
   .grid {
