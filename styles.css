@@ -453,6 +453,7 @@ main {
   font-weight: 800;
   color: rgba(255, 255, 255, 0.85);
   position: relative;
+  overflow: hidden;
 }
 
 .poster-img {
@@ -461,6 +462,8 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* YouTube pads vertical videos with side bars; zoom past them. */
+  transform: scale(1.2);
 }
 
 .poster .rank {
@@ -521,8 +524,7 @@ main {
 }
 
 .list-view .poster {
-  aspect-ratio: 16 / 9;
-  width: 128px;
+  width: 60px; /* portrait, like the videos, so no side bars show */
   flex-shrink: 0;
   font-size: 22px;
   border-radius: 6px;
@@ -556,10 +558,6 @@ main {
 }
 
 @media (max-width: 640px) {
-  .list-view .poster {
-    width: 96px;
-  }
-
   .list-view .card-body {
     flex-direction: column;
     align-items: flex-start;
@@ -959,8 +957,8 @@ main {
 .recent-poster {
   position: relative;
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 84px;
   border-radius: 8px;
   overflow: hidden;
   display: flex;
@@ -977,6 +975,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.2);
 }
 
 .recent-info {
