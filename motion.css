@@ -1,0 +1,111 @@
+/* Trial animations: photo strip (directory) and animated stats. */
+
+/* ---------- photo strip ---------- */
+
+.photo-strip {
+  overflow: hidden;
+  margin-bottom: 22px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.photo-strip[hidden] {
+  display: none;
+}
+
+.strip-track {
+  display: flex;
+  width: max-content;
+  animation: strip-scroll 60s linear infinite;
+}
+
+.photo-strip:hover .strip-track,
+.photo-strip:focus-within .strip-track {
+  animation-play-state: paused;
+}
+
+.strip-item {
+  position: relative;
+  flex-shrink: 0;
+  width: 110px;
+  aspect-ratio: 2 / 3;
+  margin-right: 12px; /* margin, not gap, so the loop has no seam */
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.strip-item:hover,
+.strip-item:focus-visible {
+  border-color: var(--accent);
+}
+
+.strip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.strip-name {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px 8px 6px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+@keyframes strip-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 480px) {
+  .strip-item {
+    width: 88px;
+    margin-right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-strip { overflow-x: auto; }
+  .strip-track { animation: none; }
+  .strip-item[aria-hidden="true"] { display: none; }
+}
+
+/* ---------- animated stats ---------- */
+
+.will-animate .bar-fill,
+.will-animate .milestone-meter-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s ease-out;
+}
+
+.will-animate.animate .bar-fill,
+.will-animate.animate .milestone-meter-fill {
+  transform: scaleX(1);
+}
+
+.will-animate .trend-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s ease-in-out;
+}
+
+.will-animate.animate .trend-line {
+  stroke-dashoffset: 0;
+}
+
+.will-animate .trend-area,
+.will-animate .trend-marker,
+.will-animate .trend-point-label {
+  opacity: 0;
+  transition: opacity 0.6s ease 1.2s;
+}
+
+.will-animate.animate .trend-area,
+.will-animate.animate .trend-marker,
+.will-animate.animate .trend-point-label {
+  opacity: 1;
+}

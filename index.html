@@ -20,6 +20,7 @@
   <meta name="twitter:image" content="https://newyorkturkeats.com/images/android-chrome-512x512.png" />
   <link rel="canonical" href="https://newyorkturkeats.com/" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="motion.css" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="images/favicon-16x16.png" sizes="16x16" />
   <link rel="icon" type="image/png" href="images/favicon-32x32.png" sizes="32x32" />
@@ -73,6 +74,8 @@
       Every restaurant NewYorkTurk has featured, in one browsable list.
     </p>
 
+    <div class="photo-strip" id="photo-strip" aria-label="Recent visits" role="region" hidden></div>
+
     <div class="search-row">
       <input
         type="search"
@@ -120,6 +123,7 @@
 
   <script src="data.js"></script>
   <script src="common.js"></script>
+  <script src="strip.js"></script>
   <script src="app.js"></script>
 
   <!-- Cloudflare Web Analytics -->

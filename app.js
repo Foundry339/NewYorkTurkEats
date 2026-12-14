@@ -183,4 +183,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   renderGrid();
+  if (typeof renderStrip === "function") renderStrip(RESTAURANTS);
 });

@@ -530,4 +530,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   renderStats(restaurants);
+  if (typeof animateStats === "function") animateStats(container);
 });
