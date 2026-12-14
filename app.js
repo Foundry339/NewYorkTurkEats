@@ -102,7 +102,7 @@ function renderGrid() {
   if (list.length === 0) {
     grid.innerHTML = "";
     const message = searchQuery.trim()
-      ? "No restaurants match your search."
+      ? "The NewYorkTurk hasn't been there yet."
       : "No restaurants yet. Add rows to the sheet.";
     grid.insertAdjacentHTML("afterend", `<div class="empty-state">${message}</div>`);
     countEl.textContent = "0 restaurants";
