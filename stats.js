@@ -224,6 +224,30 @@ function confettiOverlay() {
   return svg;
 }
 
+// The leader(s) of a [label, count] list. Ties are named together, or
+// summarized as "+N" when there are too many to fit on a tile.
+function leader(rows) {
+  const count = Math.max(...rows.map(([, c]) => c), 0);
+  const names = rows.filter(([, c]) => c === count).map(([name]) => name);
+  const name = names.length <= 2 ? names.join(" & ") : `${names[0]} +${names.length - 1}`;
+  return { name, count };
+}
+
+function highlightsRow(items) {
+  const row = el("div", "highlights");
+  items.forEach(({ icon, title, value, caption }) => {
+    const tile = el("div", "highlight");
+    const iconEl = el("div", "highlight-icon", icon);
+    iconEl.setAttribute("aria-hidden", "true");
+    tile.appendChild(iconEl);
+    tile.appendChild(el("div", "highlight-title", title));
+    tile.appendChild(el("div", "highlight-value", value));
+    tile.appendChild(el("div", "highlight-caption", caption));
+    row.appendChild(tile);
+  });
+  return row;
+}
+
 function milestoneTile(total, target) {
   const remaining = Math.max(target - total, 0);
   const reached = total >= target;
@@ -492,6 +516,28 @@ function renderStats(restaurants) {
   const sorted = [...restaurants].filter((r) => r.dateVisited).sort((a, b) => new Date(a.dateVisited) - new Date(b.dateVisited));
   const sinceLabel = sorted.length ? monthLabel(monthKey(sorted[0].dateVisited)) : null;
 
+  const visits = (n) => `${n} visit${n === 1 ? "" : "s"}`;
+  const series = monthlySeries(restaurants);
+  const cuisineRows = topCounts(restaurants, (r) => splitCuisineTags(r.cuisine), null);
+  const boroughRows = boroughCounts(restaurants);
+  const dayRows = dayOfWeekCounts(restaurants);
+
+  const cuisine = leader(cuisineRows.filter(([name]) => name !== "Unknown"));
+  const borough = leader(boroughRows.filter(([name]) => name !== "Outside NYC"));
+  const day = leader(dayRows);
+  const month = leader(series.map((p) => [p.label, p.count]));
+
+  // A tile is skipped if the sheet has no data for it.
+  const highlights = [
+    { icon: "🍽️", title: "Favorite Cuisine", ...cuisine },
+    { icon: "📍", title: "Favorite Borough", ...borough },
+    { icon: "📅", title: "Busiest Day", ...day },
+    { icon: "🔥", title: "Biggest Month", ...month },
+  ]
+    .filter((h) => h.count > 0)
+    .map((h) => ({ icon: h.icon, title: h.title, value: h.name, caption: visits(h.count) }));
+  container.appendChild(highlightsRow(highlights));
+
   container.appendChild(heroTile(restaurants.length, sinceLabel));
 
   container.appendChild(milestoneTile(restaurants.length, 200));
@@ -500,18 +546,13 @@ function renderStats(restaurants) {
     container.appendChild(recentVisitTile(sorted[sorted.length - 1]));
   }
 
-  const dayRows = dayOfWeekCounts(restaurants);
-  const busiestDay = dayRows.reduce((best, row) => (row[1] > best[1] ? row : best), dayRows[0]);
-  const daySubtitle = busiestDay[1] > 0 ? `Most visits land on ${busiestDay[0]}s` : null;
+  const daySubtitle = day.count > 0 && !/[&+]/.test(day.name) ? `Most visits land on ${day.name}s` : null;
   container.appendChild(barListTile("Busiest Day of the Week", dayRows, restaurants.length, { subtitle: daySubtitle }));
 
-  const cuisineRows = topCounts(restaurants, (r) => splitCuisineTags(r.cuisine), null);
   container.appendChild(barListTile("Breakdown by Cuisine", cuisineRows, restaurants.length, { scrollable: true }));
 
-  const boroughRows = boroughCounts(restaurants);
   container.appendChild(barListTile("Breakdown by Borough", boroughRows, restaurants.length));
 
-  const series = monthlySeries(restaurants);
   if (series.length > 1) {
     container.appendChild(trendTile(series));
   }
